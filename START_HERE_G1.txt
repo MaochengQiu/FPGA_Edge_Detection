@@ -1,0 +1,1 @@
+这是旧 G1 工程继承的入口文件。本次修订请阅读 START_HERE_G1R.md 和 docs/V11_G1R.md。旧 G1 原工程保存在 D:/FPGAdemo/V11_G1。

@@ -104,25 +104,26 @@ module img_pipeline #(parameter integer WIDTH=1920,HEIGHT=1080,HTOTAL=2200,
         .clk(clk),.rst_n(rst_n),.din({linked_ctl,linked_context,selected_edge}),.dout(final_token));
     wire final_edge=final_token[0];
     wire [2:0] shape;wire [15:0] gl,gt,gr,gb;wire mark;wire [23:0] ink;
-    localparam GCW=(WIDTH/2+3)/4,GCH=(HEIGHT/2+3)/4;
-    wire [GCH*8-1:0] geometry_lo,geometry_hi;
+    wire [2:0] shape_b;wire [15:0] gl_b,gt_b,gr_b,gb_b;
+    wire [63:0] geometry_quad,geometry_quad_b;wire [15:0] geometry_profile,geometry_profile_b;
     wire [3:0] geometry_reason;wire [15:0] geometry_cells,geometry_count;
     wire [31:0] geometry_sides;wire [7:0] geometry_radial;
-    wire [GCW-1:0] geometry_top,geometry_bottom;
-    wire [GCH-1:0] geometry_left,geometry_right;
     generate if(G1_ENABLE)begin:g_geometry
         img_geometry #(.WIDTH(WIDTH),.HEIGHT(HEIGHT)) detect(.clk(clk),.rst_n(rst_n),
             .edge_pixel(final_edge),.ctl(final_token[43:40]),.shape(shape),.left(gl),.top(gt),.right(gr),.bottom(gb),
-            .row_lo(geometry_lo),.row_hi(geometry_hi),.debug_reason(geometry_reason),.debug_cells(geometry_cells),.debug_count(geometry_count),
-            .debug_sides(geometry_sides),.debug_radial(geometry_radial),
-            .support_top(geometry_top),.support_bottom(geometry_bottom),.support_left(geometry_left),.support_right(geometry_right));
+            .shape_b(shape_b),.left_b(gl_b),.top_b(gt_b),.right_b(gr_b),.bottom_b(gb_b),
+            .quad(geometry_quad),.quad_b(geometry_quad_b),.profile(geometry_profile),.profile_b(geometry_profile_b),
+            .debug_reason(geometry_reason),.debug_cells(geometry_cells),.debug_count(geometry_count),
+            .debug_sides(geometry_sides),.debug_radial(geometry_radial));
         img_geometry_overlay #(.WIDTH(WIDTH),.HEIGHT(HEIGHT)) overlay(.clk(clk),.rst_n(rst_n),
             .ctl(final_token[43:40]),.edge_pixel(final_edge),.shape(shape),.left(gl),.top(gt),.right(gr),.bottom(gb),
-            .row_lo(geometry_lo),.row_hi(geometry_hi),.debug_reason(geometry_reason),.debug_cells(geometry_cells),.debug_count(geometry_count),
-            .debug_sides(geometry_sides),.debug_radial(geometry_radial),
-            .support_top(geometry_top),.support_bottom(geometry_bottom),.support_left(geometry_left),.support_right(geometry_right),.paint(mark),.color(ink));
+            .shape_b(shape_b),.left_b(gl_b),.top_b(gt_b),.right_b(gr_b),.bottom_b(gb_b),
+            .quad(geometry_quad),.quad_b(geometry_quad_b),.profile(geometry_profile),.profile_b(geometry_profile_b),
+            .debug_reason(geometry_reason),.debug_cells(geometry_cells),.debug_count(geometry_count),
+            .debug_sides(geometry_sides),.debug_radial(geometry_radial),.paint(mark),.color(ink));
     end else begin:g_no_geometry
         assign shape=0;assign gl=0;assign gt=0;assign gr=0;assign gb=0;assign mark=0;assign ink=0;
+        assign shape_b=0;assign gl_b=0;assign gt_b=0;assign gr_b=0;assign gb_b=0;
     end endgenerate
     img_composer #(.WIDTH(WIDTH),.HEIGHT(HEIGHT),.PAIR_EDGE(COMPARE_PAIR_EDGE),.G1_ENABLE(G1_ENABLE)) composer(
         .clk(clk),.rst_n(rst_n),.ctl(final_token[43:40]),.rgb(final_token[36:13]),

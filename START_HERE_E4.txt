@@ -1,0 +1,15 @@
+E4 DIAGNOSTIC ONLY. No board fault has been declared fixed.
+Read docs/V10_E4_DIAGNOSTICS.md.
+
+First: programming/ti60f225_oob_V10_E4_HDMI_Test.bit (E4T).
+Fixed live grid/color/checker pattern, independent of camera/DDR/edge results.
+Do not adjust thresholds or interpret T-version source rates as test-pattern FPS.
+
+Then: programming/ti60f225_oob_V10_E4_Diagnostic.bit (E4D).
+Normal E3B/E2L algorithm, with visible U/D/R/L/O/F, K/LAST and V diagnostics.
+Use T=68, PRE=1 as nondefault reset markers in M2.
+M2->M3 after pressing the mode key is expected; it is not evidence of reset.
+
+LED2..7 latch historical events. They do not prove current HDMI health.
+Real build/test results: reports/e4_release_manifest.json and V10_E4_VALIDATION.md.
+Inherited E1/E2/E3 reports and scripts are history, not fresh E4 evidence.

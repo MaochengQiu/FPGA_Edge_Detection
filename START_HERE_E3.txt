@@ -1,0 +1,8 @@
+V10-E3 EXPERIMENT. Read README.md and docs/V10_E3_WEAK_CHAIN.md.
+Program programming/ti60f225_oob_V10_E3_Weak.bit (E3W) or
+programming/ti60f225_oob_V10_E3_Baseline.bit (E3B), after release manifest exists.
+Do not confuse inherited E2 files/reports with the current experiment.
+PRE0=bypass, PRE1=median, PRE2=Gaussian, PRE3=sharpen.
+Long mode-key press outside M6 cycles PRE; it does not change M number.
+Initial A/B: same T=68, PRE=0, M2, object, camera and light.
+No board quality or long-term stability validation has been claimed.

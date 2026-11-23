@@ -1,0 +1,19 @@
+G3 RGB FRAME PASS f0 shapes0,0
+G3 RGB FRAME PASS f1 shapes2,1
+G3 RGB FRAME PASS f2 shapes2,1
+G3 RGB FRAME PASS f3 shapes3,0
+G3 RGB FRAME PASS f4 shapes3,0
+G3 RGB FRAME PASS f5 shapes0,0
+G3 RGB FRAME PASS f6 shapes0,0
+G3 RGB FRAME PASS f7 shapes2,1
+G3 RGB PASS two targets/tilted rect/triangle/blank/motion; previous-frame result, green=532,651 amber=599
+D:\FPGAdemo\V11_G3\ti60f225_oob\sim\tb_g3_rgb.sv:43: $finish called at 12185650000 (1ps)
+G3 OVERLAY PASS real tilted/second contour green, amber completion, no axis box, NONE clean, blanking clean
+D:\FPGAdemo\V11_G3\ti60f225_oob\sim\tb_g3_overlay.sv:39: $finish called at 7372901000 (1ps)
+G3 FAULT PASS first VS arming
+G3 FAULT PASS first profile interrupted
+G3 FAULT PASS preserve completed first target, reject incomplete second
+G3 FAULT PASS two-target recovery and budget watchdog
+G3 FAULT PASS reset during search and next-frame recovery
+G3 FAULTS PASS
+D:\FPGAdemo\V11_G3\ti60f225_oob\sim\tb_g3_faults.sv:49: $finish called at 12841227000 (1ps)

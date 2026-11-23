@@ -1,0 +1,4 @@
+1920_circle_perspective 1920_circle_perspective.hex 1788 2 1 620 350 823 553 3 1040 410 1355 701
+1920_two_large_rects 1920_two_large_rects.hex 2188 2 3 560 346 867 649 3 1040 418 1359 653
+1920_ellipse_circle 1920_ellipse_circle.hex 1532 2 4 600 398 843 561 1 1092 482 1295 685
+1920_blank 1920_blank.hex 0 0 0 0 0 0 0 0 0 0 0 0

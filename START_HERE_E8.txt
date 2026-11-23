@@ -1,0 +1,8 @@
+E8R 资源优化候选：programming/ti60f225_oob_V10_E8_Resource.bit
+确认屏幕E8R。上电M3/T50/PRE2，按键、PRE和M7保持E7。
+长延迟RAM改为分块存储；Gamma改为固定曲线只读查表。
+算法、图像分辨率、颜色映射和核心总延迟保持E7，没有新增几何识别。
+请用与E7相同场景、PRE、阈值比较M2/M3/M7和冻结恢复，观察是否有新错位/失锁。
+旧Gamma首次填表期间有未定义RGB，新ROM从配置完成起确定；正常阶段等价。
+说明 docs/V10_E8_RESOURCE.md；实际数字 reports/V10_E8_VALIDATION.md。
+原E7保留供回退；旧START_HERE与旧报告是历史，不是本版入口。

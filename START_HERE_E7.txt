@@ -1,0 +1,8 @@
+E7Q 去噪对照候选：programming/ti60f225_oob_V10_E7_Quality.bit
+确认屏幕 E7Q，上电 M3 / T50 / PRE2。切 M2 看最终边缘。
+PRE0=旁路，PRE1=3x3中值，PRE2=新5x5高斯，PRE3=原3x3高斯。
+PRE3已替换原先锐化，M7保留。普通页原模式键长按约1-2秒再松开切PRE。
+先在同场景、同T50比较PRE2和PRE3，再选定PRE小范围调T46/50/54。
+原E6编码/PLL/引脚/约束保持，偶发失锁仍需实板观察。
+说明 docs/V10_E7_QUALITY.md；实际结果 reports/V10_E7_VALIDATION.md。
+旧START_HERE与旧报告是历史，本版以E7为入口。

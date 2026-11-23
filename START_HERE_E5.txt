@@ -1,0 +1,9 @@
+E5 SAME-BITSTREAM OUTPUT A/B PROBE. Not a confirmed blackout fix.
+Program programming/ti60f225_oob_V10_E5_Output_AB.bit and confirm E5A.
+Keep the same complex scene, T=58 and PRE=0. Compare M2 then M7.
+M2: original black/white. M7: SAME edge decisions with near-black/near-white RGB codes.
+Short mode-key presses cycle M0..7; do not long-press while passing M6.
+No algorithm, RAM size, resolution, clock, DDR or reset tuning is included.
+Report actual no-signal vs content-blackout, and U/D/R/L/O, T/PRE and V.
+Read docs/V10_E5_OUTPUT_AB.md for interpretation and limits.
+Only reports/e5_release_manifest.json and V10_E5_VALIDATION.md describe fresh E5 results.
