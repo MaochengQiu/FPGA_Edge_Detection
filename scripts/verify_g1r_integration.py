@@ -6,7 +6,7 @@ from record_g1r_inputs import snapshot
 ROOT=Path(__file__).resolve().parents[1]
 def main():
     before=snapshot();results=[]
-    tools=Path('D:/FPGAdemo/tools/iverilog/app')
+    tools=Path(os.environ.get('FPGA_ICARUS_ROOT', ROOT/'.local-tools/iverilog/app'))
     os.environ.setdefault('RTL_SIM','icarus_direct')
     os.environ.setdefault('IVERILOG',str(tools/'bin/iverilog.exe'))
     os.environ.setdefault('VVP',str(tools/'bin/vvp.exe'))

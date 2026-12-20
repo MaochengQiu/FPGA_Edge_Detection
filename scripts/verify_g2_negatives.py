@@ -1,6 +1,6 @@
 from pathlib import Path
 import os,hashlib,json
-os.environ['RTL_SIM']='icarus_direct';os.environ['VVP']='D:/FPGAdemo/tools/iverilog/app/bin/vvp.exe'
+os.environ['RTL_SIM']='icarus_direct';os.environ['VVP']=str(Path(os.environ.get('FPGA_ICARUS_ROOT', Path(__file__).resolve().parents[1]/'.local-tools/iverilog/app'))/'bin/vvp.exe')
 import run_tests as s
 from verify_g1r_cases import polygon
 from verify_g2_shapes import oval

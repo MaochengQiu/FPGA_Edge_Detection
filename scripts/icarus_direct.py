@@ -9,7 +9,7 @@ import subprocess
 
 
 def compile_sources(sources, top, output, cwd, params=None, includes=()):
-    base=Path(os.environ.get('IVL_BASE',r'D:\FPGAdemo\tools\iverilog\app\lib\ivl'))
+    base=Path(os.environ.get('IVL_BASE',Path(os.environ.get('FPGA_ICARUS_ROOT', Path(__file__).resolve().parents[1]/'.local-tools/iverilog/app'))/'lib/ivl'))
     cwd=Path(cwd);output=Path(output)
     prefix=cwd/(output.stem+'_direct')
     files=prefix.with_suffix('.files');flags=prefix.with_suffix('.flags')

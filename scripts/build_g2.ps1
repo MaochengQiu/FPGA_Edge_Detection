@@ -1,8 +1,10 @@
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
-$efinityRoot='D:/efinity/2026.1'
+$efinityRoot=if($env:EFINITY_HOME){$env:EFINITY_HOME}else{'D:/efinity/2026.1'}
+if(!(Test-Path -LiteralPath (Join-Path $efinityRoot 'bin/efx_run.bat'))){throw 'Set EFINITY_HOME to the installed Efinity 2026.1 directory.'}
 $env:EFINITY_HOME=$efinityRoot
-$env:EFXPT_HOME='D:/FPGAdemo/tools/efinity_pt'
+if(!$env:EFXPT_HOME){$env:EFXPT_HOME=Join-Path $projectRoot '.local-tools/efinity_pt'}
+if(!(Test-Path -LiteralPath $env:EFXPT_HOME)){throw 'Set EFXPT_HOME to the local Efinity interface tool directory.'}
 $env:EFXPGM_HOME="$efinityRoot/pgm"
 $env:EFXDBG_HOME="$efinityRoot/debugger"
 $env:EFXIPM_HOME="$efinityRoot/ipm"

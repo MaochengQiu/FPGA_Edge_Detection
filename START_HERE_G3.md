@@ -1,6 +1,6 @@
 # V11-G3 双目标与斜视矩形实验版
 
-工程：`D:/FPGAdemo/V11_G3/ti60f225_oob`。使用本目录 `programming/ti60f225_oob_V11_G3.bit`，不要使用 outflow 内的中间构建固件。最终状态与哈希以 `reports/g3_release_manifest.json` 为准；没有上板验收结论。
+工程入口：当前仓库根目录的 `ti60f225_oob.xml`。使用本目录 `programming/ti60f225_oob_V11_G3.bit`，不要使用 outflow 内的中间构建固件。发布时的离线状态与哈希以 `reports/g3_release_manifest.json` 为准。随后已有圆形+矩形双目标上板实拍，见 `docs/BOARD_DEMO.md`，并非系统化验收。
 
 ## 怎么测试
 
@@ -26,14 +26,14 @@ RECT 是在“被测对象主要是矩形物品”的使用前提下，对可信
 
 候选位图、工作队列、曲线逐行轮廓和四边支持图使用同步 RAM。两个结果的轮廓使用双缓冲；完整复制后才允许发布元数据。超时/容量限制时仅保留当前帧已经完整算完的目标，未完成的目标拒绝；不沿用过期目标。首次 VS 前不接收帧，复位会清除两个结果。
 
-M0～M6 的 RGB、DE、HS、VS、debug magnitude/edge、SOF 和原流水线延迟保持；M3 左灰度右边缘、M4 彩色红边、M5 梯度灰度、M6 诊断不变。几何支路取自同周期 final_edge/debug_edge 与 final_token 控制，不阻塞原视频。DDR、MIPI、相机初始化、PLL、HDMI 编码器、引脚、关键复位和 SDC/PERI 不改。G2、G1R、灰度基准和固件保留在各自原目录。
+M0～M6 的 RGB、DE、HS、VS、debug magnitude/edge、SOF 和原流水线延迟保持；M3 左灰度右边缘、M4 彩色红边、M5 梯度灰度、M6 诊断不变。几何支路取自同周期 final_edge/debug_edge 与 final_token 控制，不阻塞原视频。DDR、MIPI、相机初始化、PLL、HDMI 编码器、引脚、关键复位和 SDC/PERI 不改。历史回归参考保留于 reference、sim 和 reports；当前交付固件只有 G3。
 
 ## 验证与构建
 
 `python scripts/verify_g3_shapes.py`；`python scripts/verify_g3_shapes.py --width 1920`；`python scripts/verify_g2_shapes.py`（旧能力回归）。
 
-`python scripts/verify_g3_integration.py` 运行真实 RGB 双目标/斜视/移动、单独叠加和异常帧测试，以及原视频、控制、关闭支路、工程检查。仿真环境使用已有 Icarus direct helper；VVP/IVERILOG 默认配置见脚本。
+`python scripts/verify_g3_integration.py` 运行真实 RGB 双目标/斜视/移动、单独叠加和异常帧测试，以及原视频、控制、关闭支路、工程检查。仿真环境使用已有 Icarus direct helper。原 Windows Icarus 工具放于被 Git 忽略的 `.local-tools/iverilog/app`，也可以设置 `FPGA_ICARUS_ROOT`、`IVL_BASE`、`IVERILOG`、`VVP` 自定义位置。
 
-`./scripts/build_g3.ps1` 调用 Efinity 2026.1；`python scripts/publish_g3.py` 只在源码、最终构建、测试、资源和 setup/hold 全部匹配后发布独立 bit/hex。
+`./scripts/build_g3.ps1` 调用 Efinity 2026.1（安装位置非默认时设置 `EFINITY_HOME`，本地接口工具使用 `.local-tools/efinity_pt` 或 `EFXPT_HOME`）；`python scripts/publish_g3.py` 只在源码、最终构建、测试、资源和 setup/hold 全部匹配后发布独立 bit/hex。
 
-查看 `reports/V11_G3_VALIDATION.md` 和 `reports/CHANGELOG_G3.md`。开发过程中失败的 attempt 报告仅用于排错，不是最终通过证据。离线合成图形不是实板准确率；没有本轮实物摄像头回放、长时间运行和上板验收结果。
+查看 `reports/V11_G3_VALIDATION.md` 和 `reports/CHANGELOG_G3.md`。开发过程中失败的 attempt 报告仅用于排错，不是最终通过证据。离线合成图形不是实板准确率；没有系统化实物摄像头回放、长时间运行和正式验收结果；后续实拍为定性上板证据。

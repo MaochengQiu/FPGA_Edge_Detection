@@ -42,5 +42,5 @@ def run(w,h):
  assert before=={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'rtl/edge').glob('*/*.sv')}
  (ROOT/f'reports/g2_shapes_{w}.json').write_text(json.dumps(dict(status='PASS',cases=cases,source=before,board_tested=False),indent=2))
 if __name__=='__main__':
- os.environ.setdefault('RTL_SIM','icarus_direct');os.environ.setdefault('VVP','D:/FPGAdemo/tools/iverilog/app/bin/vvp.exe');sim.BACKEND='icarus_direct';sim.VVP=os.environ['VVP']
+ os.environ.setdefault('RTL_SIM','icarus_direct');os.environ.setdefault('VVP',str(Path(os.environ.get('FPGA_ICARUS_ROOT', Path(__file__).resolve().parents[1]/'.local-tools/iverilog/app'))/'bin/vvp.exe'));sim.BACKEND='icarus_direct';sim.VVP=os.environ['VVP']
  for w,h in [(512,384),(1920,1080)]:run(w,h)

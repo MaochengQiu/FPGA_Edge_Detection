@@ -2,8 +2,8 @@
 from pathlib import Path
 import math,json,os,sys,hashlib,argparse
 os.environ.setdefault('RTL_SIM','icarus_direct')
-os.environ.setdefault('VVP','D:/FPGAdemo/tools/iverilog/app/bin/vvp.exe')
-os.environ.setdefault('IVERILOG','D:/FPGAdemo/tools/iverilog/app/bin/iverilog.exe')
+os.environ.setdefault('VVP',str(Path(os.environ.get('FPGA_ICARUS_ROOT', Path(__file__).resolve().parents[1]/'.local-tools/iverilog/app'))/'bin/vvp.exe'))
+os.environ.setdefault('IVERILOG',str(Path(os.environ.get('FPGA_ICARUS_ROOT', Path(__file__).resolve().parents[1]/'.local-tools/iverilog/app'))/'bin/iverilog.exe'))
 import run_tests as sim
 from verify_g1r_cases import polygon,line
 from record_g1r_inputs import snapshot

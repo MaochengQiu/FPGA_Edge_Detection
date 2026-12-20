@@ -24,19 +24,16 @@ def main():
   prior_sources={n.replace('\\','/'):h for n,h in row['source'].items()}
   for n in deps:assert prior_sources[n]==sha(R/n)
   tests.append(dict(test='G2 prior capability regression',width=w,frames=len(row['cases']),dependencies=deps,status='PASS'))
- old=R.parents[1]/'V11_G2/ti60f225_oob';m=load(old/'reports/g2_release_manifest.json');changed=[]
+ # Use the tracked prior-release manifest, not a second mutable project tree.
+ # The original G3 release manifest remains an immutable historical record.
+ m=load(P/'g2_release_manifest.json');changed=[]
  for n,h in m['inputs']['source_sha256'].items():
-  assert sha(old/n)==h,('original G2 changed',n)
   if sha(R/n)!=h:changed.append(n)
  assert snapshot()['project_semantic_sha256']==m['inputs']['project_semantic_sha256']
  assert set(changed)=={'rtl/edge/geometry/img_geometry.sv','rtl/edge/geometry/img_geometry_overlay.sv','rtl/edge/top/img_pipeline.sv'}
- for a in m['artifacts']:assert sha(old/a['path'])==a['sha256']
- for name,manifest,field in [('V11_G1R','g1r_release_manifest.json','inputs'),('v11-gray-baseline','baseline_release_manifest.json',None)]:
-  base=R.parents[1]/name/'ti60f225_oob';bm=load(base/'reports'/manifest)
-  source=(bm[field] if field else bm)['source_sha256']
-  for n,h in source.items():assert sha(base/n)==h,('original changed',name,n)
-  for a in bm['artifacts']:
-   p=Path(a['path']);p=p if p.is_absolute() else base/p;assert sha(p)==a['sha256']
+ for a in m['artifacts']:
+  archived=R/'reference/g2_firmware'/Path(a['path']).name
+  assert sha(archived)==a['sha256'],('archived G2 firmware mismatch',archived)
  t=timing(R/'outflow/ti60f225_oob.timing.rpt')
  cdc=(R/'outflow/ti60f225_oob.cdc.rpt').read_text();assert 'No Synchronizer warnings to report.' in cdc
  warn=(R/'outflow/ti60f225_oob.warn.log').read_text();warn=warn.rsplit('Efinity Synthesis Started',1)[-1]
@@ -56,7 +53,7 @@ def main():
  cycles=[int(x) for x in re.findall(r'cycles=(\d+)',(R/'sim/build_g3_1920/tb_g3_raster_run.log').read_text())]
  assert cycles and max(cycles)<=400000
  record=dict(revision='V11-G3',status='OFFLINE_AND_BUILD_PASS_AWAITING_BOARD',board_tested=False,
-  inputs=now,resources=resources,timing=t,changed=changed,originals_preserved=True,geometry_tests=tests,
+  inputs=now,resources=resources,timing=t,changed=changed,historical_g2_manifest_checked=True,geometry_tests=tests,
   integration=integration['tests'],hd_max_processing_cycles=max(cycles),artifacts=artifacts,
   limitations=['central ROI','two disjoint bounding boxes','bounded 8 candidates/2048 cells/400000 clocks',
    'approximately one frame lag','four-sided RECT is an application assumption, not proven physical rectangle',
@@ -81,7 +78,7 @@ def main():
  for name,v in resources.items():lines.append(f'| {name} | {v["used"]}/{v["total"]} ({v["percent"]}) |')
  lines+=['',f'最小 setup +{t["min_setup_ns"]:.3f}ns；最小 hold +{t["min_hold_ns"]:.3f}ns；HDMI像素域 setup +{t["hdmi_setup_ns"]:.3f}ns。',
   'map/interface/pnr/pgm均PASS，CDC无synchronizer警告。没有删除/放宽时序约束；中间构建即使生成bit，只要STA有负余量就不发布。',
-  '已逐项校验G2、G1R和灰度基准的原源码及固件；本轮仅三个RTL改动。',
+  '已对照仓库内 G2 发布清单并验证历史 G2 固件；本轮仅三个 RTL 改动。原发布时的旧工程完整性检查属于历史记录。',
   '','## 交付边界','','仍限制中央ROI、分离目标包围框，约一帧滞后/4像素量化；无稳定追踪ID。目标接触、强透视、极粗斜描边、一般旋转椭圆和复杂粘连纹理不保证。',
   '没有真实相机帧回放、实物准确率、长时间运行或上板验收结论。详见 START_HERE_G3.md、CHANGELOG_G3.md 和 g3_release_manifest.json。']
  (P/'V11_G3_VALIDATION.md').write_text('\n'.join(lines)+'\n',encoding='utf8')

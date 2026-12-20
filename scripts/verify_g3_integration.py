@@ -5,8 +5,8 @@ from record_g1r_inputs import snapshot
 R=Path(__file__).resolve().parents[1]
 def main():
  before=snapshot();steps=[]
- os.environ.setdefault('RTL_SIM','icarus_direct');os.environ.setdefault('IVERILOG','D:/FPGAdemo/tools/iverilog/app/bin/iverilog.exe')
- os.environ.setdefault('VVP','D:/FPGAdemo/tools/iverilog/app/bin/vvp.exe');os.environ['PYTHONUTF8']='1'
+ os.environ.setdefault('RTL_SIM','icarus_direct');os.environ.setdefault('IVERILOG',str(Path(os.environ.get('FPGA_ICARUS_ROOT', Path(__file__).resolve().parents[1]/'.local-tools/iverilog/app'))/'bin/iverilog.exe'))
+ os.environ.setdefault('VVP',str(Path(os.environ.get('FPGA_ICARUS_ROOT', Path(__file__).resolve().parents[1]/'.local-tools/iverilog/app'))/'bin/vvp.exe'));os.environ['PYTHONUTF8']='1'
  for name,script,args in [
   ('rgb_overlay_faults','run_tests.py',['tb_g3_rgb','tb_g3_overlay','tb_g3_faults']),
   ('video_core','verify_g1_core.py',[]),('disabled','verify_g1_disabled.py',[]),

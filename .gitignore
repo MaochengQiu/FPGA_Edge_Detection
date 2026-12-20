@@ -15,3 +15,7 @@
 .DS_Store
 Thumbs.db
 # programming/ and reports/ intentionally tracked
+
+# Local tool installations and original materials (never publish to Git)
+/.local-tools/
+/.project-archive/

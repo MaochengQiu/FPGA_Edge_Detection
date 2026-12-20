@@ -28,7 +28,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "sim/g1r_data"
 WORK = DATA / "work"
-TOOLS = Path(r"D:\FPGAdemo\tools\iverilog\app")
+TOOLS = Path(os.environ.get('FPGA_ICARUS_ROOT', ROOT/'.local-tools/iverilog/app'))
 
 
 def outline(l, t, r, b):
