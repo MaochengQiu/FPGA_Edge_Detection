@@ -1,21 +1,16 @@
 # 看见边界 · FPGA 实时视觉系统
 
+<img src="assets/demo/chip-angle.webp" alt="贴装角度检测模拟画面，绿色标出芯片引脚与焊盘，白色虚线表示水平基准，红框圈出模拟旋转 16° 的芯片" width="900">
+
+*应用模拟画面。绿色标出引脚和焊盘轮廓，白色虚线表示板面参考方向，红框与 `error: 16°` 标出预设的偏转案例。图中的 16° 为模拟输入。*
+
 **Real-time FPGA Edge Detection & Dual-Object Contour Recognition**
 
 基于 Efinix Titanium Ti60F225 的嵌入式视觉系统，在 FPGA 上完成摄像头采集、预处理、边缘提取、几何轮廓识别与 HDMI 显示。系统支持灰度与二值边缘实时分屏，已在 PCB、文字和网格图案上验证边缘输出，并实现圆形与矩形同屏识别。
 
-<p align="center">
-  <img src="assets/demo/product-front.jpg" alt="模块化 FPGA 视觉整机" width="48%">
-  <img src="assets/demo/dual-target-g3.jpg" alt="V11-G3 上板实拍：圆形与矩形双目标识别" width="48%">
-</p>
-
 <p align="center"><b>1080p @ 60 Hz HDMI 输出</b> · 每拍一像素流水线 · 8 种显示模式 · 最多 2 个分离目标</p>
 
 ## PCBA 应用 · 芯片贴装角度检测
-
-<img src="assets/demo/chip-angle.webp" alt="贴装角度检测模拟画面，绿色标出芯片引脚与焊盘，白色虚线表示水平基准，红框圈出模拟旋转 16° 的芯片" width="900">
-
-*应用模拟画面。绿色标出引脚和焊盘轮廓，白色虚线表示板面参考方向，红框与 `error: 16°` 标出预设的偏转案例。图中的 16° 为模拟输入。*
 
 这项应用以固定板型和指定芯片位号为起点。已有的 FPGA 像素流水线负责提取封装、引脚和焊盘的候选边缘，贴装角度检测方案在这些边缘上增加板级定位、局部拟合和容差判定。
 
@@ -27,20 +22,35 @@
 
 ## 上板实拍
 
-摄像头采集文字、网格和 PCB 图案，FPGA 完成实时边缘计算并输出至 HDMI。
+摄像头采集 PCB、网格与文字图案，FPGA 实时提取边缘并通过 HDMI 输出。
 
-| 同一场景分屏对照 | 密集 PCB 轮廓提取 |
+### PCB 边缘检测
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/demo/pcb-split.jpg" alt="PCB 灰度原图与二值边缘分屏"></td>
+    <td width="50%"><img src="assets/demo/pcb-edge.jpg" alt="PCB 走线、焊盘与器件轮廓"></td>
+  </tr>
+  <tr>
+    <td><b>同一视野分屏</b><br>左侧为灰度原图，右侧为 FPGA 实时输出的二值边缘。</td>
+    <td><b>密集 PCB 轮廓</b><br>二值边缘保留走线、焊盘和器件的细部结构。</td>
+  </tr>
+</table>
+
+<details>
+<summary>更多边缘检测画面</summary>
+
+| 网格边缘 | 文字分屏 |
 | :---: | :---: |
-| <img src="assets/demo/pcb-split.jpg" alt="PCB 灰度与二值边缘分屏" width="440"> | <img src="assets/demo/pcb-edge.jpg" alt="PCB 图案二值边缘" width="440"> |
-| 左侧灰度原图，右侧实时边缘 | 呈现走线、焊盘、板框和器件轮廓 |
-| <img src="assets/demo/text-split.jpg" alt="文字场景分屏实拍" width="440"> | <img src="assets/demo/grid-edge.jpg" alt="网格边缘显示实拍" width="440"> |
-| 文字与界面结构 | 规则线条、交点及边界 |
+| <img src="assets/demo/grid-edge.jpg" alt="规则网格的线条与交点" width="440"> | <img src="assets/demo/text-split.jpg" alt="文字灰度图与二值边缘对照" width="440"> |
 
-### 双目标识别与可解释轮廓
+</details>
 
-<img src="assets/demo/dual-target-g3.jpg" alt="G3 N:2 A:CIRCLE B:RECT 实拍" width="680">
+### 硬件实拍
 
-最终 G3 固件的现场 HUD 显示 `G3 N:2 A:CIRCLE B:RECT`，圆形与矩形同屏识别。画面中的绿色轮廓表示与已验证模型相符的实测边缘；在允许的局部缺口处，算法可用琥珀色虚线表达拟合补线，避免混淆真实观测和模型预测。
+| FPGA 视觉整机 | 相机云台 |
+| :---: | :---: |
+| <img src="assets/demo/product-front.jpg" alt="Ti60F225 开发板与整机框架" width="440"> | <img src="assets/demo/camera-mount.jpg" alt="摄像头俯仰与方位调节结构" width="440"> |
 
 ## 项目亮点
 
@@ -49,11 +59,6 @@
 - **独立几何识别支路**：边缘经 4×4 OR 汇聚后进行有界候选搜索、轴向圆/椭圆与四边形验证；识别结果在帧边界提交，主视频流水线不被阻塞。
 - **交互可观察**：灰度/边缘同屏、彩色红边叠加、梯度预览、双目标 HUD、阈值实时调节、冻结及链路诊断。
 - **软硬件协同整机**：可拆装防护框架与手动双自由度摄像头云台，便于取景、调试和展示。
-
-<p align="center">
-  <img src="assets/demo/product-angle.jpg" alt="整机斜视图" width="48%">
-  <img src="assets/demo/camera-mount.jpg" alt="摄像头俯仰与方位调节结构" width="48%">
-</p>
 
 ## 系统架构
 
